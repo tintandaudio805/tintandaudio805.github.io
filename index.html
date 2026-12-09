@@ -151,6 +151,9 @@ section{padding:100px 0}
 .dir-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0}
 .btn-sm{padding:13px 22px;font-size:14px}
 .dirlink{margin-top:12px}
+.maplibregl-ctrl-attrib-button{display:none!important}
+.maplibregl-ctrl-attrib{font:500 11px/1.4 var(--body)!important;background:rgba(255,255,255,.85)!important;padding:2px 8px!important;border-radius:3px 0 0 0}
+.maplibregl-ctrl-attrib a{color:#333!important}
 dialog{margin:auto;padding:0;width:min(92vw,420px);background:var(--card);color:var(--cream);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;border-radius:2px}
 dialog::backdrop{background:rgba(0,0,0,.72)}
 .dirs-box{padding:26px}
@@ -441,8 +444,9 @@ footer a:hover{color:var(--gold)}
   var map=null;
   try{
     if(window.maplibregl){
-      map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-120.43333,34.95139],zoom:13,cooperativeGestures:true});
+      map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-120.43333,34.95139],zoom:13,cooperativeGestures:true,attributionControl:false});
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+      map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-right');
     }
   }catch(e){
     var m=document.getElementById('map');
